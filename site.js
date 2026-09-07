@@ -1,21 +1,17 @@
 (() => {
   const header = document.querySelector('.masthead');
-  const toggle = document.querySelector('.menu-toggle');
-  const backToTop = document.querySelector('.back-to-top');
 
-  if (header && toggle) {
-    toggle.addEventListener('click', () => {
-      const open = header.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-
-    header.querySelectorAll('.primary-nav a').forEach((link) => {
-      link.addEventListener('click', () => {
-        header.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+  if (header) {
+    // Wrapped navigation changes the space needed above section-link targets.
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty('--masthead-height', String(header.getBoundingClientRect().height) + 'px');
+    };
+    updateHeaderHeight();
+    const headerResizeObserver = new ResizeObserver(updateHeaderHeight);
+    headerResizeObserver.observe(header);
   }
+
+  const backToTop = document.querySelector('.back-to-top');
 
   if (backToTop) {
     const updateBackToTop = () => {

@@ -2,6 +2,14 @@
 
 All notable public changes are recorded here. Dates use ISO 8601.
 
+## Website navigation — 2026-09-07
+
+### Changed
+
+- Kept primary navigation visible in the top toolbar on all six website pages, with wrapping links on smaller screens in place of the Menu dropdown.
+
+- Aligned card links, tightened toolkit instruction spacing, and based section-link spacing on the current toolbar height.
+
 ## Documentation clarification — 2026-08-09
 
 ### Changed
