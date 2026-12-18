@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://riaevangelist.github.io/life-first-framework/schemas/correction-scar.schema.json",
+  "title": "Life First Correction Scar Record (Proposed Draft)",
+  "description": "Proposed draft schema (Proposal LFF-PROP-2026-002, awaiting steward approval) for recording intended-versus-actual divergence, pause, correction, verification, and residual limitations without exposing private or sensitive records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_version",
+    "scar_id",
+    "created_at",
+    "access_classification",
+    "related_ids",
+    "intended_vs_actual_divergence",
+    "pause",
+    "correction",
+    "verification",
+    "residual_limitations",
+    "privacy_boundary",
+    "unilateral_exception_prohibited"
+  ],
+  "properties": {
+    "record_version": {
+      "const": "1.0-draft"
+    },
+    "scar_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "access_classification": {
+      "enum": ["internal_restricted", "public_safe_summary"]
+    },
+    "related_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id"],
+      "properties": {
+        "decision_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "incident_id": { "type": ["string", "null"] },
+        "appeal_id": { "type": ["string", "null"] }
+      }
+    },
+    "intended_vs_actual_divergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intended_behavior", "actual_behavior", "divergence_category", "affected_people"],
+      "properties": {
+        "intended_behavior": { "type": "string", "minLength": 1 },
+        "actual_behavior": { "type": "string", "minLength": 1 },
+        "divergence_category": {
+          "enum": [
+            "drift",
+            "scope_expansion",
+            "evidence_failure",
+            "control_bypass",
+            "override_error",
+            "accessibility_failure",
+            "supplier_change",
+            "other"
+          ]
+        },
+        "affected_people": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "pause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paused", "trigger", "containment_notes"],
+      "properties": {
+        "paused": { "type": "boolean" },
+        "trigger": { "type": "string", "minLength": 1 },
+        "paused_at": { "type": ["string", "null"], "format": "date-time" },
+        "resumed_at": { "type": ["string", "null"], "format": "date-time" },
+        "containment_notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "actions", "downstream_repair_scope", "authorized_by"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "downstream_repair_scope": { "type": "string", "minLength": 1 },
+        "authorized_by": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "verifier_role", "evidence_refs"],
+      "properties": {
+        "status": {
+          "enum": ["verified", "partially_verified", "failed", "pending"]
+        },
+        "method": { "type": "string", "minLength": 1 },
+        "verifier_role": { "type": "string", "minLength": 1 },
+        "verified_at": { "type": ["string", "null"], "format": "date-time" },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "residual_limitations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["limitations", "risk_bearers", "monitoring_follow_up", "next_review_at"],
+      "properties": {
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "risk_bearers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "monitoring_follow_up": { "type": "string", "minLength": 1 },
+        "next_review_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "privacy_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["private_records_excluded", "redaction_checked", "retention"],
+      "properties": {
+        "private_records_excluded": { "const": true },
+        "redaction_checked": { "const": true },
+        "retention": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unilateral_exception_prohibited": {
+      "description": "Confirms the scar never ratifies unilateral bypass of law, policy, safeguards, or another person's sovereignty.",
+      "const": true
+    }
+  }
+}

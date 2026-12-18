@@ -24,3 +24,8 @@ Copy these templates into a project-specific evidence repository. Keep records c
 - [Provenance record](PROVENANCE_RECORD.md)
 
 The JSON [decision-record schema](../schemas/decision-record.schema.json) supports machine-readable records. The Markdown template remains useful for discussion and review.
+
+## Proposed additions (awaiting steward approval)
+
+- [Correction scar evaluation proposal (LFF-PROP-2026-002)](../docs/PROPOSALS/correction-scars-audit-evidence.md) — bounded design evaluating intended-versus-actual divergence, pause, correction, verification, and residual limitations as a first-class audit artifact without exposing private or sensitive records.
+- [Correction scar record (draft template)](CORRECTION_SCAR_RECORD.md) and [draft JSON schema](../schemas/correction-scar.schema.json).
