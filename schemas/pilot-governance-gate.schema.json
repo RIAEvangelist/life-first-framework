@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://riaevangelist.github.io/life-first-framework/schemas/pilot-governance-gate.schema.json",
+  "title": "Life First Pilot Governance Gate Record (Proposed Draft)",
+  "description": "Proposed draft schema (Proposal LFF-PROP-2026-003, awaiting independent approval before execution) capturing retention windows, audit hashes, routing categories, privacy-impact triggers, custody steps, append-only logging, dual review, decompression options, and measurable success thresholds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_version",
+    "proposal_id",
+    "pilot_id",
+    "created_at",
+    "access_classification",
+    "related_decision_id",
+    "retention_windows",
+    "audit_hashing",
+    "routing_categories",
+    "privacy_impact_triggers",
+    "custody_steps",
+    "append_only_logging",
+    "dual_review",
+    "decompression_options",
+    "success_thresholds",
+    "independent_approval_gate",
+    "privacy_boundary",
+    "unilateral_exception_prohibited"
+  ],
+  "properties": {
+    "record_version": { "const": "1.0-draft" },
+    "proposal_id": { "const": "LFF-PROP-2026-003" },
+    "pilot_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "access_classification": {
+      "enum": ["internal_restricted", "public_safe_summary"]
+    },
+    "related_decision_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "retention_windows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data_class", "max_retention_days", "trigger_event", "deletion_verification", "steward_role"],
+        "properties": {
+          "data_class": { "type": "string", "minLength": 1 },
+          "max_retention_days": { "type": "integer" },
+          "trigger_event": { "type": "string", "minLength": 1 },
+          "deletion_verification": { "type": "string", "minLength": 1 },
+          "steward_role": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "audit_hashing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "hash_scope", "excludes_raw_pii_in_public_hashes", "verification_cadence"],
+      "properties": {
+        "algorithm": { "enum": ["sha256", "sha512"] },
+        "hash_scope": { "type": "string", "minLength": 1 },
+        "excludes_raw_pii_in_public_hashes": { "const": true },
+        "verification_cadence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "routing_categories": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "human_alternative_direct",
+          "standard_human_review",
+          "step_up_domain_review",
+          "mandatory_pause_hold",
+          "emergency_escalation"
+        ]
+      }
+    },
+    "privacy_impact_triggers": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["trigger", "required_action", "steward_role"],
+        "properties": {
+          "trigger": { "type": "string", "minLength": 1 },
+          "required_action": { "enum": ["mandatory_pause_hold", "step_up_privacy_review"] },
+          "steward_role": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "custody_steps": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "owner_role", "control_requirement"],
+        "properties": {
+          "step": { "type": "string", "minLength": 1 },
+          "owner_role": { "type": "string", "minLength": 1 },
+          "control_requirement": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "append_only_logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["immutable_chronological_log", "silent_overwrite_prohibited", "linked_correction_mechanism"],
+      "properties": {
+        "immutable_chronological_log": { "const": true },
+        "silent_overwrite_prohibited": { "const": true },
+        "linked_correction_mechanism": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dual_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distinct_reviewers_required", "required_gate_transitions", "self_approval_prohibited"],
+      "properties": {
+        "distinct_reviewers_required": { "enum": [2, 3, 4] },
+        "required_gate_transitions": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "self_approval_prohibited": { "const": true }
+      }
+    },
+    "decompression_options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["option_name", "trigger_condition", "fallback_mode", "non_punitive"],
+        "properties": {
+          "option_name": { "type": "string", "minLength": 1 },
+          "trigger_condition": { "type": "string", "minLength": 1 },
+          "fallback_mode": { "type": "string", "minLength": 1 },
+          "non_punitive": { "const": true }
+        }
+      }
+    },
+    "success_thresholds": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric_name", "domain", "baseline_reference", "target_condition", "warning_threshold", "stop_threshold", "paired_counter_metric", "disaggregated_review_required"],
+        "properties": {
+          "metric_name": { "type": "string", "minLength": 1 },
+          "domain": {
+            "enum": ["protection_benefit", "agency_remedy", "decision_quality", "governance_operations", "learning"]
+          },
+          "baseline_reference": { "type": "string", "minLength": 1 },
+          "target_condition": { "type": "string", "minLength": 1 },
+          "warning_threshold": { "type": "string", "minLength": 1 },
+          "stop_threshold": { "type": "string", "minLength": 1 },
+          "paired_counter_metric": { "type": "string", "minLength": 1 },
+          "disaggregated_review_required": { "const": true }
+        }
+      }
+    },
+    "independent_approval_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "required_approver_roles", "approved_before_execution"],
+      "properties": {
+        "status": {
+          "enum": ["awaiting_independent_approval", "approved_for_shadow", "approved_for_limited_live", "rejected"]
+        },
+        "required_approver_roles": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "approved_before_execution": { "type": "boolean" }
+      }
+    },
+    "privacy_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["private_records_excluded", "redaction_checked", "small_group_suppression_min"],
+      "properties": {
+        "private_records_excluded": { "const": true },
+        "redaction_checked": { "const": true },
+        "small_group_suppression_min": { "type": "integer" }
+      }
+    },
+    "unilateral_exception_prohibited": { "const": true }
+  }
+}

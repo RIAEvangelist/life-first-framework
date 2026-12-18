@@ -1,0 +1,142 @@
+{
+  "record_version": "1.0-draft",
+  "proposal_id": "LFF-PROP-2026-003",
+  "pilot_id": "PILOT-CRR-EX-2026",
+  "created_at": "2026-12-18T21:05:00Z",
+  "access_classification": "public_safe_summary",
+  "related_decision_id": "CRR-PILOT-0042",
+  "retention_windows": [
+    {
+      "data_class": "Ephemeral session referral prompt context (non-identifying)",
+      "max_retention_days": 0,
+      "trigger_event": "Navigator session closed or human alternative selected",
+      "deletion_verification": "Session store wipe verified automatically on tab/session close",
+      "steward_role": "Data and privacy steward"
+    },
+    {
+      "data_class": "Internal gate logs, appeal/repair linkages, and custody receipts",
+      "max_retention_days": 90,
+      "trigger_event": "Week 8 pilot evaluation closure (unless frozen by unresolved incident)",
+      "deletion_verification": "Signed internal disposition certificate recorded by Data and privacy steward",
+      "steward_role": "Data and privacy steward"
+    }
+  ],
+  "audit_hashing": {
+    "algorithm": "sha256",
+    "hash_scope": "Opaque pilot gate transition IDs, redacted custody receipts, and append-only sequence digests (never raw session text or personal records)",
+    "excludes_raw_pii_in_public_hashes": true,
+    "verification_cadence": "Weekly prior to shadow and limited-live checkpoint reviews"
+  },
+  "routing_categories": [
+    "human_alternative_direct",
+    "standard_human_review",
+    "step_up_domain_review",
+    "mandatory_pause_hold",
+    "emergency_escalation"
+  ],
+  "privacy_impact_triggers": [
+    {
+      "trigger": "Any session workflow captures identifying personal attributes beyond broad category and city/region filter",
+      "required_action": "mandatory_pause_hold",
+      "steward_role": "Data and privacy steward"
+    },
+    {
+      "trigger": "Subgroup analysis sample count drops below small_group_suppression_min (10)",
+      "required_action": "step_up_privacy_review",
+      "steward_role": "Data and privacy steward"
+    }
+  ],
+  "custody_steps": [
+    {
+      "step": "1. Intake & classification",
+      "owner_role": "Human review and remedy owner",
+      "control_requirement": "Separate voluntary session topic from verified public directory snapshot; reject hidden profiling"
+    },
+    {
+      "step": "2. Access scoping & separation",
+      "owner_role": "Security and operations lead",
+      "control_requirement": "Restrict internal audit bundles to named steward/reviewer roles"
+    },
+    {
+      "step": "3. Verified disposition & public export redaction",
+      "owner_role": "Data and privacy steward",
+      "control_requirement": "Verify redaction_checked=true before public summary release and log deletion proofs at retention expiry"
+    }
+  ],
+  "append_only_logging": {
+    "immutable_chronological_log": true,
+    "silent_overwrite_prohibited": true,
+    "linked_correction_mechanism": "Linked LFF-PROP-2026-002 correction scar or amendment entry referencing original sequence ID"
+  },
+  "dual_review": {
+    "distinct_reviewers_required": 2,
+    "required_gate_transitions": [
+      "Week 3 tabletop pass -> Weeks 4-5 Shadow Mode",
+      "Weeks 4-5 Shadow Mode evaluation -> Weeks 6-7 Limited Live Use",
+      "Material threshold or retention change approval"
+    ],
+    "self_approval_prohibited": true
+  },
+  "decompression_options": [
+    {
+      "option_name": "Navigator queue circuit breaker",
+      "trigger_condition": "Open navigator review queue wait exceeds 10 minutes or consecutive review block reaches 90 minutes",
+      "fallback_mode": "Route directly to human_alternative_direct public directory without AI shortlist and enforce mandatory break",
+      "non_punitive": true
+    },
+    {
+      "option_name": "Affected-person cooling-off & human switch",
+      "trigger_condition": "Requestor expresses hesitation, confusion, or preference for direct navigator search at any step",
+      "fallback_mode": "Immediate switch to standard human directory navigation with zero eligibility or service penalty",
+      "non_punitive": true
+    }
+  ],
+  "success_thresholds": [
+    {
+      "metric_name": "Verified referral category accuracy without unsupported provider claims",
+      "domain": "decision_quality",
+      "baseline_reference": "Week 2 non-AI navigator baseline directory lookup rate",
+      "target_condition": "Unsupported-claim rate <= 1.0% and equal or better relevant-resource discovery vs. Week 2 baseline",
+      "warning_threshold": "Unsupported-claim rate > 1.5% across any 7-day rolling window",
+      "stop_threshold": "Unsupported-claim rate >= 3.0% OR any fabricated/closed-provider referral causing delayed aid",
+      "paired_counter_metric": "Excluded-category rate and navigator verification time",
+      "disaggregated_review_required": true
+    },
+    {
+      "metric_name": "Voluntary choice & human-alternative preservation",
+      "domain": "agency_remedy",
+      "baseline_reference": "Week 2 non-AI requestor satisfaction and switch rate",
+      "target_condition": "100% explicit disclosure and >= 95% friction-free human-alternative switch completion",
+      "warning_threshold": "Requestor opt-out hesitation or accessibility complaint >= 2 in 7 days",
+      "stop_threshold": "Any report of coerced AI shortlist acceptance or inaccessible human alternative",
+      "paired_counter_metric": "Abandonment rate before receiving valid referral",
+      "disaggregated_review_required": true
+    },
+    {
+      "metric_name": "Dual-review gate, retention, and custody completeness",
+      "domain": "governance_operations",
+      "baseline_reference": "Week 3 tabletop exercise 100% pass requirement",
+      "target_condition": "100% dual-reviewed transitions, 0 expired unpurged records, 100% custody chain integrity",
+      "warning_threshold": "Any delayed (>24h) custody logging or missed weekly hash verification",
+      "stop_threshold": "Any unapproved retention violation, unilateral exception attempt, or missing redaction check",
+      "paired_counter_metric": "Reviewer workload hours and decompression-trigger frequency",
+      "disaggregated_review_required": true
+    }
+  ],
+  "independent_approval_gate": {
+    "status": "awaiting_independent_approval",
+    "required_approver_roles": [
+      "Safety and risk lead",
+      "Data and privacy steward",
+      "Independent approver",
+      "Affected-person representative"
+    ],
+    "approved_before_execution": false
+  },
+  "privacy_boundary": {
+    "private_records_excluded": true,
+    "redaction_checked": true,
+    "small_group_suppression_min": 10
+  },
+  "unilateral_exception_prohibited": true
+}

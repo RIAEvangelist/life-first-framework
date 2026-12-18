@@ -25,6 +25,7 @@
 - **Material change:** a change to model, prompt, tool, data, purpose, authority, action, population, interface, reviewer workflow, or control that could alter risk or outcome.
 - **Near miss:** an event that could reasonably have caused harm but did not because of detection, intervention, chance, or limited exposure.
 - **Non-user:** a person affected by the system without directly choosing or operating it.
+- **Pilot governance gate *(proposed)*:** a pre-execution approval record specifying retention windows, audit hashes, routing categories, privacy-impact triggers, custody steps, append-only logging, dual review, decompression options, and measurable success thresholds; see [Proposal LFF-PROP-2026-003](PROPOSALS/pilot-governance-controls-thresholds.md).
 - **Purpose expansion:** use of a system, data, or output for a purpose beyond the reviewed and communicated scope.
 - **Repair:** containment, correction, restoration, support, learning, and verified prevention of recurrence.
 - **Residual risk:** risk remaining after controls are implemented and tested.

@@ -106,3 +106,5 @@ Stop the pilot for:
 - incidents, appeals, and repair actions;
 - adopt/revise/stop decision with reviewers; and
 - a public-safe transparency summary that excludes personal or exploit-enabling detail.
+
+*Related proposal (awaiting independent approval before execution):* [LFF-PROP-2026-003 — Evaluation of Pilot Governance Controls and Measurable Success Thresholds](PROPOSALS/pilot-governance-controls-thresholds.md).
