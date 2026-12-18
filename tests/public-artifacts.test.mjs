@@ -227,3 +227,38 @@ test('all local links in Markdown and HTML artifacts resolve to existing files',
 
   assert.deepEqual(missing, []);
 });
+
+test('per-artifact Civic AI Canon proposal preserves permission, sovereignty, and bidirectional provenance', () => {
+  const proposalPath = 'docs/PROPOSALS/civic-ai-canon-decision-record.md';
+  const proposal = normalizeText(readText(proposalPath));
+
+  for (const required of [
+    'lff-canon-2026-001',
+    'schemas/decision-record.schema.json',
+    'templates/decision_record.md',
+    'examples/community-resource-referral/decision-record.example.json',
+    'mit license',
+    'sovereign',
+    'bidirectional provenance',
+    'deliberate decision',
+    'not yet submitted or accepted',
+    'zero private'
+  ]) {
+    assert.ok(
+      proposal.includes(required),
+      `${proposalPath} is missing required invariant text "${required}"`
+    );
+  }
+
+  for (const crossLinkFile of ['PROVENANCE.md', 'docs/GOVERNANCE.md', 'governance.html', 'CHANGELOG.md']) {
+    const text = readText(crossLinkFile);
+    assert.ok(
+      text.includes('civic-ai-canon-decision-record.md'),
+      `${crossLinkFile} must cross-link ${proposalPath}`
+    );
+  }
+
+  // Ensure the proposal does not reproduce the PROVENANCE.md-only Lumina quotations or private thread claims.
+  assert.ok(!proposal.includes('compass keeps us oriented'));
+  assert.ok(!proposal.includes('ritualized joy is a control surface'));
+});

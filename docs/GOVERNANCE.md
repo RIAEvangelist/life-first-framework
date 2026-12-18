@@ -37,6 +37,10 @@ Every substantive merged change SHOULD record:
 - migration or compatibility impact; and
 - review or expiry date when the change is experimental.
 
+### Per-artifact external contributions
+
+Any deliberate per-artifact proposal to an external public repository (such as Civic AI Canon under the [hybrid collaboration model](../PROVENANCE.md#hybrid-collaboration-model)) MUST be scoped to specific original or clearly licensed public artifacts, carry bidirectional provenance links, preserve mutual repository sovereignty, exclude private thread material, and await explicit steward authorization before external submission (see [LFF-CANON-2026-001](PROPOSALS/civic-ai-canon-decision-record.md)).
+
 ### Conflicts and recusal
 
 A reviewer MUST disclose a material financial, employment, authorship, operational, or personal interest that could impair independent judgment. A conflicted reviewer may provide context but SHOULD recuse from the approval count.

@@ -2,6 +2,17 @@
 
 All notable public changes are recorded here. Dates use ISO 8601.
 
+## Per-artifact Civic AI Canon contribution proposal — 2026-12-18
+
+### Added
+
+- Added the scoped evaluation and per-artifact contribution proposal (`LFF-CANON-2026-001`) in [docs/PROPOSALS/civic-ai-canon-decision-record.md](docs/PROPOSALS/civic-ai-canon-decision-record.md) proposing [schemas/decision-record.schema.json](schemas/decision-record.schema.json) (with companion [templates/DECISION_RECORD.md](templates/DECISION_RECORD.md) and fictional [examples/community-resource-referral/decision-record.example.json](examples/community-resource-referral/decision-record.example.json)) under MIT permission, mutual sovereignty, zero private thread material, and bidirectional provenance, explicitly gated on deliberate steward approval.
+- Added automated validation in [tests/public-artifacts.test.mjs](tests/public-artifacts.test.mjs) verifying the proposal's public-permission, sovereignty, bidirectional-provenance, and pending-decision invariants.
+
+### Changed
+
+- Recorded the pending proposal entry in [PROVENANCE.md](PROVENANCE.md), added external per-artifact contribution governance boundaries in [docs/GOVERNANCE.md](docs/GOVERNANCE.md), and linked the pending proposal in [governance.html](governance.html).
+
 ## No-unilateral-exception-authority safeguard — 2026-12-18
 
 ### Added

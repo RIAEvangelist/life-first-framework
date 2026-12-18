@@ -31,6 +31,12 @@ The collaboration thread records agreement on a hybrid model:
 - Any such contribution should identify the specific public artifact and carry explicit provenance links in both directions.
 - No Canon contribution, acceptance, reciprocal link, endorsement, sponsorship, or affiliation is claimed until the relevant public records exist.
 
+### Per-artifact Canon contribution proposals
+
+| Proposal ID | Candidate public artifact | License & private-text check | Bidirectional provenance & sovereignty boundary | Current status |
+| --- | --- | --- | --- | --- |
+| `LFF-CANON-2026-001` | [`schemas/decision-record.schema.json`](schemas/decision-record.schema.json) (+ companion [`templates/DECISION_RECORD.md`](templates/DECISION_RECORD.md) & fictional [`examples/community-resource-referral/decision-record.example.json`](examples/community-resource-referral/decision-record.example.json)) — see [proposal](docs/PROPOSALS/civic-ai-canon-decision-record.md) | Original Life First work ([MIT License](LICENSE)); zero private thread material or cleared third-party quotes | Outbound MIT attribution + upstream URI staged; inbound tracking here; both repositories remain independent and sovereign | **Proposed** (awaiting deliberate steward decision; not submitted or accepted) |
+
 ## Permissions and attribution record
 
 | Material | Recorded permission or treatment | Required credit or boundary |
