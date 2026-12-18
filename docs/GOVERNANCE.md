@@ -79,10 +79,11 @@ One person MAY hold multiple roles in Tier 0–1 work. For Tier 2–3, the build
 - The incident lead MAY suspend live operation to contain credible serious harm.
 - The remedy owner MAY correct or reverse an outcome within their authority without seeking approval from the original model or operator.
 - Commercial, schedule, or reputational pressure MUST NOT override a missing critical control.
+- No role, operator, or AI system holds unilateral exception authority: compassion or urgency MAY trigger bounded evidence preservation and lawful emergency escalation, but MUST NOT bypass law, policy, safeguards, or another person's sovereignty.
 
 ### Exceptions
 
-An exception MUST record scope, rationale, rejected alternatives, compensating controls, affected people, owner, approver, monitoring, and expiry. Exceptions auto-expire. They MUST NOT waive a prohibited practice, conceal a material risk, or remove a person's right to report harm.
+An exception MUST record scope, rationale, rejected alternatives, compensating controls, affected people, owner, approver, monitoring, and expiry. Exceptions auto-expire. They MUST NOT claim unilateral authority, bypass law, policy, safeguards, or another person's sovereignty, waive a prohibited practice, conceal a material risk, or remove a person's right to report harm.
 
 ### Material changes
 

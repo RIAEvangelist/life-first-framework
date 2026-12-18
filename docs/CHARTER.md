@@ -55,7 +55,8 @@ The following practices cannot claim Life First conformance:
 - unauthorized surveillance, doxxing, stalking, discriminatory profiling, or unnecessary inference of sensitive traits;
 - presenting generated content or inference as verified evidence;
 - retaliation against a person who appeals, reports harm, refuses consent, or raises a safety concern;
-- controls designed to conceal incidents, defeat oversight, bypass an authorized stop, or make accountability impossible; or
+- controls designed to conceal incidents, defeat oversight, bypass an authorized stop, or make accountability impossible;
+- claiming compassion, protective intent, or urgency as unilateral authority to bypass law, policy, safeguards, or another person's sovereignty (compassion MAY trigger bounded evidence preservation and emergency escalation only within applicable authority); or
 - purpose, population, data, autonomy, or retention expansion without a new review.
 
 ## Stable definitions

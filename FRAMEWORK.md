@@ -105,6 +105,7 @@ A consequential action MUST pause when any of the following is true:
 - No irreversible or critical decision made solely by an AI system.
 - No retaliation against people who appeal, report harm, or raise a safety concern.
 - No concealment of material limitations, conflicts, incidents, or uncertainty from responsible decision-makers.
+- No unilateral exception authority: compassion or protective intent MAY trigger bounded evidence preservation and emergency escalation to an authorized human or service, but MUST NOT authorize unilateral bypass of law, policy, safeguards, or another person's sovereignty.
 
 ## 9. Scoped conformance
 

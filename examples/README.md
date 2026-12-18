@@ -34,6 +34,7 @@ Risk tiers are illustrative. A real team must classify its actual workflow using
 ## Casebook-wide boundaries
 
 - No example authorizes AI to decide theology, diagnose or treat a person, authorize force, identify a target, override engineered protection, bypass an interlock, command a vehicle, or approve a mission phase.
+- No example authorizes unilateral exception authority: compassion or protective urgency may trigger bounded evidence preservation and emergency escalation to an authorized human or service, never unilateral bypass of law, policy, safeguards, or another person's sovereignty.
 - A model output is never treated as verified evidence merely because it is confident, repeated, or operationally convenient.
 - Critical decisions require corroborated evidence, named human authority, independent review, a tested fallback, and a usable stop path.
 - Remote or time-delayed conditions increase the need for bounded local authority; they do not expand AI authority.

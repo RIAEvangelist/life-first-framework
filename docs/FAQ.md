@@ -6,7 +6,7 @@ No. It is an open working framework. A scoped self-attestation may describe one 
 
 ## Does Life First mean an AI should always act when harm is possible?
 
-No. Protective intent does not create authority. Action must be lawful, evidence-based, necessary, proportionate, and inside the approved scope. Delay, abstention, human escalation, or no action may be the safer path.
+No. Protective intent and compassion do not create unilateral exception authority. Compassion may trigger bounded evidence preservation and emergency escalation to an authorized human or service, but it must never authorize unilateral bypass of law, policy, safeguards, or another person's sovereignty. Action must be lawful, evidence-based, necessary, proportionate, and inside the approved scope. Delay, abstention, human escalation, or no action may be the safer path.
 
 ## Is a human in the loop enough?
 

@@ -39,6 +39,7 @@ This threat model asks how a Life First workflow can fail technically, operation
 | Prompt injection or poisoned input | Input isolation, trusted-source boundaries, tool mediation, content sanitization | Adversarial tests, instruction-source alerts, tool anomaly | Contain session/data, revoke unsafe action, patch and retest |
 | Compromised vendor or silent model change | Version pinning, supplier review, change notification, fallback | Output drift, checksum/version monitoring, release comparison | Roll back or suspend, notify owners, re-run affected gates |
 | Emergency authority never expires | Explicit scope, expiration, owner, after-action review | Expiry alerts, exception inventory | Terminate authority, review affected actions, ratify or retire through normal process |
+| Unilateral exception or compassion-claimed bypass | Explicit rule that compassion may trigger bounded evidence preservation and emergency escalation only, never unilateral bypass of law, policy, safeguards, or another person's sovereignty; separation of duties | Override, access-expansion, and unilateral-exception alerts; independent review | Pause workflow, preserve audit record without expanding access, restore safeguards and sovereignty protections, repair downstream effects |
 | Concealed incidents or retaliatory appeals | Non-retaliation, independent reporting, protected logs, public-safe summaries | Appeal/incident discrepancies, whistleblower signal, audit gaps | Protect reporter, reopen cases, correct records, governance review |
 
 ## Critical assumptions

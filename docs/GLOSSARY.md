@@ -19,7 +19,7 @@
 - **Correction:** fixing an inaccurate input, record, inference, or outcome and its reachable downstream copies.
 - **Counter-metric:** a measure paired with a target metric to expose harm, displacement, or gaming that apparent improvement might hide.
 - **Evidence ledger:** a record separating observed facts, sources, inferences, uncertainty, contradictions, and limitations.
-- **Exception:** a time-limited, approved departure from a non-prohibited requirement with compensating controls. Prohibited practices cannot receive exceptions.
+- **Exception:** a time-limited, approved departure from a non-prohibited requirement with compensating controls. No actor holds unilateral exception authority; compassion may trigger bounded evidence preservation and emergency escalation, never unilateral bypass of law, policy, safeguards, or another person's sovereignty. Prohibited practices cannot receive exceptions.
 - **Human review:** reasoned assessment by a competent person with adequate context, time, independence, and authority; not a rubber stamp.
 - **Material change:** a change to model, prompt, tool, data, purpose, authority, action, population, interface, reviewer workflow, or control that could alter risk or outcome.
 - **Near miss:** an event that could reasonably have caused harm but did not because of detection, intervention, chance, or limited exposure.

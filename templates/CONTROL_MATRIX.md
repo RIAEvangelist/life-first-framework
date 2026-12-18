@@ -18,7 +18,7 @@
 - Fallback and rollback are tested: [ ]
 - Appeal, correction, and repair paths are exercised: [ ]
 - Dependencies and critical assumptions have failure responses: [ ]
-- Exceptions are approved and unexpired: [ ]
+- Exceptions are approved and unexpired (no unilateral exception authority; compassion triggers only bounded evidence preservation or emergency escalation, never bypass of law, policy, safeguards, or sovereignty): [ ]
 
 ## Residual risk
 

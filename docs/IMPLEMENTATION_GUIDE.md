@@ -49,7 +49,7 @@ For every material hazard, map one or more controls with an owner, required evid
 | **LF-12 Monitoring and thresholds** | Define benefit, harm, agency, quality, governance, and learning measures with warning and stop responses. | Metric cards and monitoring runbook. |
 | **LF-13 Incident and repair** | Prepare containment, evidence protection, notification, correction, restoration, learning, and safe summary. | Exercised incident/repair plan. |
 | **LF-14 Change control** | Re-review material changes to model, prompt, tool, data, purpose, authority, population, action, or control. | Change proposal and affected-gate decision. |
-| **LF-15 Exceptions** | Make exceptions scoped, independently approved when required, monitored, and auto-expiring. Prohibited practices cannot be waived. | Exception record and expiry control. |
+| **LF-15 Exceptions** | Enforce no unilateral exception authority (compassion may trigger bounded evidence preservation and emergency escalation, never bypass of law, policy, safeguards, or another person's sovereignty); make exceptions scoped, independently approved when required, monitored, and auto-expiring. Prohibited practices cannot be waived. | Exception record and expiry control. |
 | **LF-16 Retirement** | Define conditions and a process for safe suspension, data disposition, dependency shutdown, user transition, and record retention. | Retirement criteria and tested decommission plan. |
 
 ## Phase 3 — Exercise before reliance

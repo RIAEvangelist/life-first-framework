@@ -50,6 +50,7 @@ Include no action, delay, a non-AI path, and a narrower or more reversible path.
 ## Authorization
 
 - Prohibited-practice check: [ ] passed
+- No-unilateral-exception-authority check (compassion triggers only bounded evidence preservation or emergency escalation; no bypass of law, policy, safeguards, or sovereignty): [ ] passed
 - Mandatory pause conditions resolved: [ ]
 - Accountable owner: name / decision / date
 - Independent approver, if required: name / decision / date

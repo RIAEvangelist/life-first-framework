@@ -201,7 +201,11 @@
         "owner_name": { "type": "string", "minLength": 1 },
         "independent_approver": { "type": ["string", "null"] },
         "authorized_at": { "type": "string", "format": "date-time" },
-        "expires_at": { "type": "string", "format": "date-time" }
+        "expires_at": { "type": "string", "format": "date-time" },
+        "unilateral_exception_prohibited": {
+          "description": "Explicit attestation that no actor holds unilateral exception authority; compassion may trigger bounded evidence preservation and emergency escalation, never unilateral bypass of law, policy, safeguards, or another person's sovereignty.",
+          "const": true
+        }
       }
     },
     "outcome": {

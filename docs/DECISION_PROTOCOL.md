@@ -148,4 +148,4 @@ Pause whenever:
 
 ## Emergency conditions
 
-Urgency does not erase accountability. A temporary emergency path MUST name authority, scope, owner, evidence minimum, permitted action, monitoring, expiration, and after-action review. Emergency powers auto-expire and MUST NOT become routine through silence.
+Compassion and urgency do not create unilateral exception authority. Protective intent MAY trigger bounded evidence preservation (without expanding access or collection) and emergency escalation to an authorized human or service, but MUST NOT authorize unilateral bypass of law, policy, safeguards, or another person's sovereignty. Urgency does not erase accountability. A temporary emergency path MUST name authority, scope, owner, evidence minimum, permitted action, monitoring, expiration, and after-action review. Emergency powers auto-expire and MUST NOT become routine through silence.

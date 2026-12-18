@@ -112,7 +112,8 @@
     "Navigator verification before a provider link is shared",
     "User choice and non-AI alternative",
     "Session deletion within 24 hours",
-    "Immediate pause if private session content appears in aggregate reporting"
+    "Immediate pause if private session content appears in aggregate reporting",
+    "No unilateral exception authority: compassion may trigger bounded evidence preservation and emergency escalation, never bypass of law, policy, safeguards, or another person's sovereignty"
   ],
   "monitoring": [
     {
@@ -133,7 +134,8 @@
     "owner_name": "Fictional Pilot Program Manager",
     "independent_approver": "Fictional Community Review Lead",
     "authorized_at": "2026-08-07T16:30:00Z",
-    "expires_at": "2026-09-30T23:59:59Z"
+    "expires_at": "2026-09-30T23:59:59Z",
+    "unilateral_exception_prohibited": true
   },
   "outcome": null,
   "learning": null

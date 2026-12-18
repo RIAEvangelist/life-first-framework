@@ -2,6 +2,21 @@
 
 All notable public changes are recorded here. Dates use ISO 8601.
 
+## No-unilateral-exception-authority safeguard — 2026-12-18
+
+### Added
+
+- Recorded the public artifact audit in [docs/AUDITS/no-unilateral-exception-authority.md](docs/AUDITS/no-unilateral-exception-authority.md) and added automated artifact, schema, and link-integrity tests in [tests/public-artifacts.test.mjs](tests/public-artifacts.test.mjs).
+- Added optional `authorization.unilateral_exception_prohibited` (`const: true`) attestation support to [schemas/decision-record.schema.json](schemas/decision-record.schema.json) and populated it in [examples/community-resource-referral/decision-record.example.json](examples/community-resource-referral/decision-record.example.json).
+
+### Changed
+
+- Codified the explicit rule across [FRAMEWORK.md](FRAMEWORK.md), [docs/CHARTER.md](docs/CHARTER.md), [docs/DECISION_PROTOCOL.md](docs/DECISION_PROTOCOL.md), [docs/GOVERNANCE.md](docs/GOVERNANCE.md), [docs/IMPLEMENTATION_GUIDE.md](docs/IMPLEMENTATION_GUIDE.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md), [docs/FAQ.md](docs/FAQ.md), [docs/GLOSSARY.md](docs/GLOSSARY.md), [templates/CONTROL_MATRIX.md](templates/CONTROL_MATRIX.md), [templates/DECISION_RECORD.md](templates/DECISION_RECORD.md), [examples/README.md](examples/README.md), and the public site (`framework.html`, `governance.html`, `implementation.html`, `casebook.html`): compassion or protective intent may trigger bounded evidence preservation and emergency escalation to an authorized human or service, but never unilateral bypass of law, policy, safeguards, or another person's sovereignty.
+
+### Safeguard impact
+
+- Strengthened non-negotiable safeguard boundaries and prohibited-practice rules without weakening any existing control or breaking backward compatibility with `record_version: "1.0"` decision records.
+
 ## Website navigation — 2026-09-07
 
 ### Changed
