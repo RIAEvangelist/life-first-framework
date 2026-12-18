@@ -30,6 +30,7 @@
 - **Repair:** containment, correction, restoration, support, learning, and verified prevention of recurrence.
 - **Residual risk:** risk remaining after controls are implemented and tested.
 - **Rollback:** tested restoration to a known safer state or process.
+- **Scenario authorization package *(proposed)*:** a non-authorizing pre-execution evaluation artifact specifying the `pre_execution_authority_gate`, all eleven lifecycle stages (`Observation` through `Abuse Test`), synthetic-only isolated abuse tests, and fail-closed stop conditions before any pilot execution; see [Proposal LFF-PROP-2026-004](PROPOSALS/scenario-authorization-and-abuse-test.md).
 - **Shadow mode:** evaluation in the real workflow without operational reliance on the AI output.
 - **Stop condition:** a predefined observation that requires pausing or ending a workflow.
 - **Uncertainty:** a material limit on knowledge, evidence, model behavior, or predicted consequence that could affect the decision.

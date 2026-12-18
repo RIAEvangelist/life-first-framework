@@ -50,7 +50,7 @@ Each critical assumption needs an owner, validation method, monitoring signal, a
 
 ## Abuse-resistant transparency
 
-Transparency must help affected people understand and contest the system without publishing personal data, active-case detail, exact security thresholds, or instructions that enable evasion. Maintain separate internal and public evidence layers.
+Transparency must help affected people understand and contest the system without publishing personal data, active-case detail, exact security thresholds, or instructions that enable evasion. Maintain separate internal and public evidence layers. Bounded synthetic abuse testing before any single end-to-end scenario authorization is evaluated in [Proposal LFF-PROP-2026-004](PROPOSALS/scenario-authorization-and-abuse-test.md).
 
 ## Review triggers
 

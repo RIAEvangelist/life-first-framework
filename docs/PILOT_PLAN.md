@@ -107,4 +107,4 @@ Stop the pilot for:
 - adopt/revise/stop decision with reviewers; and
 - a public-safe transparency summary that excludes personal or exploit-enabling detail.
 
-*Related proposal (awaiting independent approval before execution):* [LFF-PROP-2026-003 — Evaluation of Pilot Governance Controls and Measurable Success Thresholds](PROPOSALS/pilot-governance-controls-thresholds.md).
+*Related proposals (awaiting independent approval before execution):* [LFF-PROP-2026-003 — Evaluation of Pilot Governance Controls and Measurable Success Thresholds](PROPOSALS/pilot-governance-controls-thresholds.md); [LFF-PROP-2026-004 — Evaluation of Authorization for One End-to-End Scenario and Bounded Abuse Test](PROPOSALS/scenario-authorization-and-abuse-test.md).

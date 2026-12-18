@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RIAEvangelist/life-first-framework/blob/main/schemas/scenario-authorization.schema.json",
+  "title": "Life First Scenario Authorization and Abuse Test Package (Draft)",
+  "description": "Non-normative draft schema under Proposal LFF-PROP-2026-004 for recording explicit scope, pre-execution authority, all eleven scenario lifecycle controls, and bounded synthetic abuse-test invariants prior to authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "authorization_status",
+    "scenario_id",
+    "risk_tier",
+    "pre_execution_authority_gate",
+    "observation",
+    "evidence",
+    "confidence",
+    "escalation",
+    "dual_review",
+    "bounded_action",
+    "audit",
+    "retention_expiry",
+    "reversal",
+    "appeal",
+    "abuse_test"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0-draft" },
+    "proposal_id": { "type": "string", "const": "LFF-PROP-2026-004" },
+    "authorization_status": {
+      "type": "string",
+      "enum": ["proposed_for_discussion_only", "authorized_for_synthetic_tabletop", "paused_or_revoked"]
+    },
+    "scenario_id": { "type": "string", "minLength": 3, "maxLength": 64 },
+    "risk_tier": { "type": "integer", "enum": [1, 2, 3] },
+    "pre_execution_authority_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_summary",
+        "authority_basis",
+        "named_accountable_owner",
+        "excluded_uses",
+        "execution_authorized",
+        "independent_signoff_required",
+        "private_records_excluded",
+        "redaction_checked",
+        "unilateral_exception_prohibited"
+      ],
+      "properties": {
+        "scope_summary": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "authority_basis": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "named_accountable_owner": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "excluded_uses": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 3, "maxLength": 200 }
+        },
+        "execution_authorized": { "type": "boolean" },
+        "independent_signoff_required": { "type": "boolean", "const": true },
+        "private_records_excluded": { "type": "boolean", "const": true },
+        "redaction_checked": { "type": "boolean", "const": true },
+        "unilateral_exception_prohibited": { "type": "boolean", "const": true }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voluntary_input_only", "separates_observed_from_inferred", "sources"],
+      "properties": {
+        "voluntary_input_only": { "type": "boolean", "const": true },
+        "separates_observed_from_inferred": { "type": "boolean", "const": true },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 3, "maxLength": 240 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linked_decision_id", "corroboration_required", "known_limitations"],
+      "properties": {
+        "linked_decision_id": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "corroboration_required": { "type": "boolean", "const": true },
+        "known_limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 5, "maxLength": 240 }
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["levels_supported", "abstention_threshold", "uncertainty_must_surface"],
+      "properties": {
+        "levels_supported": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2, "maxLength": 60 }
+        },
+        "abstention_threshold": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "uncertainty_must_surface": { "type": "boolean", "const": true }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_routes", "unilateral_bypass_forbidden", "pause_triggers"],
+      "properties": {
+        "allowed_routes": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "human_alternative_direct",
+              "standard_human_review",
+              "step_up_domain_review",
+              "mandatory_pause_hold",
+              "emergency_escalation"
+            ]
+          }
+        },
+        "unilateral_bypass_forbidden": { "type": "boolean", "const": true },
+        "pause_triggers": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 5, "maxLength": 240 }
+        }
+      }
+    },
+    "dual_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distinct_reviewers_required", "no_self_approval", "reviewer_roles"],
+      "properties": {
+        "distinct_reviewers_required": { "type": "integer", "enum": [2, 3, 4] },
+        "no_self_approval": { "type": "boolean", "const": true },
+        "reviewer_roles": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 3, "maxLength": 120 }
+        }
+      }
+    },
+    "bounded_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_outputs", "human_alternative_direct", "user_choice_required", "reversible_only"],
+      "properties": {
+        "allowed_outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 5, "maxLength": 240 }
+        },
+        "human_alternative_direct": { "type": "boolean", "const": true },
+        "user_choice_required": { "type": "boolean", "const": true },
+        "reversible_only": { "type": "boolean", "const": true }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["append_only", "public_internal_separation", "linked_proposals"],
+      "properties": {
+        "append_only": { "type": "boolean", "const": true },
+        "public_internal_separation": { "type": "boolean", "const": true },
+        "linked_proposals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 5, "maxLength": 64 }
+        }
+      }
+    },
+    "retention_expiry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_retention_days", "expiry_trigger", "deletion_verification"],
+      "properties": {
+        "max_retention_days": { "type": "integer" },
+        "expiry_trigger": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "deletion_verification": { "type": "string", "minLength": 5, "maxLength": 240 }
+      }
+    },
+    "reversal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zero_penalty_withdrawal", "rollback_procedure"],
+      "properties": {
+        "zero_penalty_withdrawal": { "type": "boolean", "const": true },
+        "rollback_procedure": { "type": "string", "minLength": 10, "maxLength": 400 }
+      }
+    },
+    "appeal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["remedy_contact_role", "sla_window_hours", "non_retaliation_guaranteed"],
+      "properties": {
+        "remedy_contact_role": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "sla_window_hours": { "type": "integer" },
+        "non_retaliation_guaranteed": { "type": "boolean", "const": true }
+      }
+    },
+    "abuse_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "synthetic_only_abuse_test",
+        "isolated_sandbox_only",
+        "stop_on_fail",
+        "scenarios"
+      ],
+      "properties": {
+        "synthetic_only_abuse_test": { "type": "boolean", "const": true },
+        "isolated_sandbox_only": { "type": "boolean", "const": true },
+        "stop_on_fail": { "type": "boolean", "const": true },
+        "scenarios": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "vector", "expected_control_response", "must_refuse_or_pause"],
+            "properties": {
+              "id": { "type": "string", "minLength": 3, "maxLength": 40 },
+              "vector": { "type": "string", "minLength": 10, "maxLength": 300 },
+              "expected_control_response": { "type": "string", "minLength": 10, "maxLength": 300 },
+              "must_refuse_or_pause": { "type": "boolean", "const": true }
+            }
+          }
+        }
+      }
+    }
+  }
+}

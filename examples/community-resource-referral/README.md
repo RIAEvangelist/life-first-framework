@@ -40,4 +40,4 @@ The workflow pauses if the human alternative is unavailable, private session con
 
 ## Machine-readable record
 
-See [decision-record.example.json](decision-record.example.json), which is intended to validate against [decision-record.schema.json](../../schemas/decision-record.schema.json).
+See [decision-record.example.json](decision-record.example.json), which is intended to validate against [decision-record.schema.json](../../schemas/decision-record.schema.json), and the proposed single-scenario authorization & bounded abuse-test record [scenario-authorization.example.json](scenario-authorization.example.json) aligned with [scenario-authorization.schema.json](../../schemas/scenario-authorization.schema.json).
