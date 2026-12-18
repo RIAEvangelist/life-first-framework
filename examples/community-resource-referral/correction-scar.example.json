@@ -1,0 +1,65 @@
+{
+  "record_version": "1.0-draft",
+  "scar_id": "CRR-SCAR-2026-001",
+  "created_at": "2026-08-14T14:30:00Z",
+  "access_classification": "public_safe_summary",
+  "related_ids": {
+    "decision_id": "CRR-PILOT-0042",
+    "incident_id": "CRR-INC-2026-001",
+    "appeal_id": null
+  },
+  "intended_vs_actual_divergence": {
+    "intended_behavior": "Shortlist only current public community-resource categories verified in the active directory snapshot while clearly showing eligibility and capacity caveats.",
+    "actual_behavior": "A weekly directory snapshot mismatch caused two discontinued transit-voucher categories to appear in navigator shortlists during shadow-review checks.",
+    "divergence_category": "evidence_failure",
+    "affected_people": [
+      "Person requesting a referral",
+      "Community navigator"
+    ]
+  },
+  "pause": {
+    "paused": true,
+    "trigger": "Missing or stale source corroboration under FRAMEWORK.md § 7 and monitoring warning threshold.",
+    "paused_at": "2026-08-14T11:00:00Z",
+    "resumed_at": "2026-08-14T14:15:00Z",
+    "containment_notes": "Suspended AI shortlist generation for transit categories, switched navigators to the manual directory fallback, and preserved snapshot hashes without retaining session text."
+  },
+  "correction": {
+    "summary": "Replaced the stale transit category mapping with the verified directory snapshot and added an automated snapshot-age check before shortlist generation.",
+    "actions": [
+      "Synced directory snapshot metadata with published provider status.",
+      "Added automated staleness check that abstains when snapshot age exceeds 7 days.",
+      "Updated navigator review prompt to verify active program status before sharing links."
+    ],
+    "downstream_repair_scope": "Reviewed the three fictional shadow-mode referral sheets from the affected window; navigators had caught and replaced both stale categories prior to external sharing.",
+    "authorized_by": "Fictional Pilot Program Manager"
+  },
+  "verification": {
+    "status": "verified",
+    "method": "Re-ran synthetic stale-snapshot abstention test and navigator directory-verification drill across 12 test cases.",
+    "verifier_role": "Fictional Community Review Lead",
+    "verified_at": "2026-08-14T14:10:00Z",
+    "evidence_refs": [
+      "DRILL-STALE-SNAPSHOT-2026-08-14",
+      "CHECKLIST-CRR-0042-REV2"
+    ]
+  },
+  "residual_limitations": {
+    "limitations": [
+      "Directory snapshot freshness cannot detect same-hour provider capacity closures until the navigator opens the provider page.",
+      "Non-English category summaries still depend on quarterly human translation review."
+    ],
+    "risk_bearers": [
+      "Person requesting a referral",
+      "Community navigator"
+    ],
+    "monitoring_follow_up": "Track stale-category rate (stop threshold: any unflagged stale category) paired with navigator verification time.",
+    "next_review_at": "2026-09-14T14:30:00Z"
+  },
+  "privacy_boundary": {
+    "private_records_excluded": true,
+    "redaction_checked": true,
+    "retention": "Public-safe summary retained with pilot archive; zero session text or personal identifiers stored."
+  },
+  "unilateral_exception_prohibited": true
+}

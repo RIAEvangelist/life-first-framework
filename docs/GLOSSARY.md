@@ -17,6 +17,7 @@
 - **Consequence:** the plausible effect of a decision, including indirect and delayed effects.
 - **Control:** a preventive, detective, responsive, or restorative measure intended to reduce a defined risk.
 - **Correction:** fixing an inaccurate input, record, inference, or outcome and its reachable downstream copies.
+- **Correction scar *(proposed)*:** a bounded first-class audit artifact recording intended-versus-actual divergence, pause, correction, independent verification, and residual limitations without exposing private or sensitive records; see [Proposal LFF-PROP-2026-002](PROPOSALS/correction-scars-audit-evidence.md).
 - **Counter-metric:** a measure paired with a target metric to expose harm, displacement, or gaming that apparent improvement might hide.
 - **Evidence ledger:** a record separating observed facts, sources, inferences, uncertainty, contradictions, and limitations.
 - **Exception:** a time-limited, approved departure from a non-prohibited requirement with compensating controls. No actor holds unilateral exception authority; compassion may trigger bounded evidence preservation and emergency escalation, never unilateral bypass of law, policy, safeguards, or another person's sovereignty. Prohibited practices cannot receive exceptions.
